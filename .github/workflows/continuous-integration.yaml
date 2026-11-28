@@ -29,3 +29,7 @@ jobs:
       
       - name: generate-contributors-list
         uses: ./ # kontrolplane/generate-contributors-list@latest
+        with:
+          token: ${{ github.token }}
+          owner: kontrolplane
+          repository: generate-contributors-list
