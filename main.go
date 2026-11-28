@@ -144,7 +144,7 @@ func updateContributors(cfg Configuration, contributors []Contributor, content s
 func generateContributors(cfg Configuration, contributors []Contributor) string {
 	var htmlBuilder strings.Builder
 	for i, contributor := range contributors {
-		htmlBuilder.WriteString(fmt.Sprintf(
+		fmt.Fprintf(&htmlBuilder,
 			`<a href="%s"><img src="%s" title="%s" width="%d" height="%d"></a>%s`,
 			contributor.Profile,
 			contributor.Avatar,
@@ -158,7 +158,7 @@ func generateContributors(cfg Configuration, contributors []Contributor) string 
 				}
 				return ""
 			}(),
-		))
+		)
 	}
 	return htmlBuilder.String()
 }
